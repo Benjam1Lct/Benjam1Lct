@@ -198,7 +198,7 @@ async function avatarLevels() {
   while (stack.length) {
     const i = stack.pop();
     const [pr, pg, pb] = rgb(i);
-    if (isBg[i] || (dist(i) > 48 && !(pg > pr + 28 && pb > pr + 28))) continue;
+    if (isBg[i] || (dist(i) > 30 && !(pg > pr + 38))) continue;
     isBg[i] = 1;
     const x = i % N, y = (i / N) | 0;
     if (x > 0) stack.push(i - 1);
