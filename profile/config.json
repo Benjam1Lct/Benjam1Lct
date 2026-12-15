@@ -1,0 +1,144 @@
+{
+  "username": "Benjam1Lct",
+  "name": "BENJAMIN",
+  "role": "Full-stack developer & game dev student",
+  "location": "France / Chicoutimi, Canada",
+  "avatar": "profile/avatar.jpg",
+  "avatarCrop": {
+    "left": 125,
+    "top": 100,
+    "width": 220,
+    "height": 220
+  },
+  "about": [
+    {
+      "msg": "feat: final year CS student (BUT) + video game dev degree at UQAC",
+      "when": "now"
+    },
+    {
+      "msg": "feat: building Beacon, a Linux server manager with no terminal",
+      "when": "recent"
+    },
+    {
+      "msg": "chore: shipping side projects with Vue.js, React and TypeScript",
+      "when": "ongoing"
+    },
+    {
+      "msg": "init: started Computer Science (BUT) in France",
+      "when": "start"
+    }
+  ],
+  "stack": [
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "HTML",
+      "icon": "html5"
+    },
+    {
+      "name": "CSS",
+      "icon": "css3",
+      "mark": "CSS"
+    },
+    {
+      "name": "PHP",
+      "icon": "php"
+    },
+    {
+      "name": "C#",
+      "icon": "csharp",
+      "mark": "C#"
+    },
+    {
+      "name": "Vue.js",
+      "icon": "vuedotjs"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Next.js",
+      "icon": "nextdotjs"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "VS Code",
+      "icon": "visualstudiocode",
+      "mark": "VS"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Beacon",
+      "url": "https://github.com/Benjam1Lct/Beacon",
+      "desc": "Drive a Linux server without a terminal. Tauri/Rust desktop app.",
+      "lang": "Svelte",
+      "tags": [
+        "tauri",
+        "docker",
+        "linux"
+      ]
+    },
+    {
+      "name": "reelay",
+      "url": "https://github.com/Benjam1Lct/reelay",
+      "desc": "Track series, films and anime. Web app plus a Discord bot.",
+      "lang": "TypeScript",
+      "tags": [
+        "next.js",
+        "mongodb",
+        "discord"
+      ]
+    },
+    {
+      "name": "setline",
+      "url": "https://github.com/Benjam1Lct/setline",
+      "desc": "Volleyball championships, matches and rankings (FFVB data).",
+      "lang": "TypeScript",
+      "tags": [
+        "next.js",
+        "mongodb"
+      ]
+    },
+    {
+      "name": "beatlify",
+      "url": "https://github.com/Benjam1Lct/beatlify",
+      "desc": "Vue 3 app with Supabase auth and TOTP two-factor login.",
+      "lang": "Vue",
+      "tags": [
+        "vue",
+        "supabase"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://www.benjamin-lecomte.com/",
+      "icon": "googlechrome"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Benjam1Lct",
+      "icon": "github"
+    }
+  ]
+}

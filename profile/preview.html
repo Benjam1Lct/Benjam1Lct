@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Profile preview</title>
+<base href="/">
+<style>body{margin:0;background:#fff;font-family:sans-serif}@media(prefers-color-scheme:dark){body{background:#0d1117}}
+#r{width:830px;margin:20px auto}#r img{vertical-align:top}</style>
+<div id="r"></div>
+<script>fetch('README.md').then(r=>r.text()).then(t=>document.getElementById('r').innerHTML=t)</script>
