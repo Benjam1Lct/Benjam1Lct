@@ -474,8 +474,9 @@ for (let i = 0; i < cfg.links.length; i++) await emit(`link-${i}`, (th) => linkC
 await emit('footer', footerCard);
 
 // ---------- README ----------
+const ver = (n) => createHash('md5').update(readFileSync(path.join(cardsDir, n + '.svg'))).digest('hex').slice(0, 8);
 const pic = (name, alt, width, href) => {
-  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" alt="${esc(alt)}" width="${width}"></picture>`;
+  const img = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${ver(name + '-dark')}"><img src="profile/cards/${name}-light.svg?v=${ver(name + '-light')}" alt="${esc(alt)}" width="${width}"></picture>`;
   return href ? `<a href="${esc(href)}">${img}</a>` : img;
 };
 const readme = `<div align="center">
