@@ -17,12 +17,12 @@ mkdirSync(cardsDir, { recursive: true });
 // ---------- themes ----------
 const THEMES = {
   light: {
-    bg: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', text2: '#7A5E5A',
-    lv: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    bg: '#F4F8FD', border: '#CFDCEC', text: '#0B1626', text2: '#55698A',
+    lv: ['#E1EAF6', '#B7CDEE', '#7EA6E2', '#1F6FEB', '#0B3D91'],
   },
   dark: {
-    bg: '#140A0B', border: '#2E1A1C', text: '#FBF3EC', text2: '#A98F8B',
-    lv: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    bg: '#0A1019', border: '#1A2A3E', text: '#EEF4FB', text2: '#8FA3C2',
+    lv: ['#0F1C2E', '#12305A', '#1A4F9C', '#2F81F7', '#79B8FF'],
   },
 };
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -185,12 +185,15 @@ async function avatarLevels() {
   const N = 40;
   let img = sharp(file).rotate();
   if (cfg.avatarCrop) img = img.extract(cfg.avatarCrop);
-  const { data: px } = await img.resize(N, N, { fit: 'cover', position: 'attention' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const rgb = (i) => [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]];
-  const L = (i) => { const [r, g, b] = rgb(i); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+  const big = await img.resize(200, 200, { fit: 'cover' }).blur(2.2).removeAlpha().toBuffer();
+  const { data: px } = await sharp(big).resize(N, N, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  // keep colour cues for the background test from an unprocessed copy
+  const { data: raw } = await sharp(big).resize(N, N, { kernel: 'lanczos3' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const rgb = (i) => [raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]];
+  const L = (i) => { const [r, g, b] = [px[i * 3], px[i * 3 + 1], px[i * 3 + 2]]; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
   // background colour = average of the four corners
   const corners = [0, N - 1, N * (N - 1), N * N - 1].flatMap((c) => [c, c + 1 < N * N ? c + 1 : c]);
-  const bgc = [0, 1, 2].map((k) => corners.reduce((a, i) => a + px[i * 3 + k], 0) / corners.length);
+  const bgc = [0, 1, 2].map((k) => corners.reduce((a, i) => a + raw[i * 3 + k], 0) / corners.length);
   const dist = (i) => Math.hypot(...rgb(i).map((v, k) => v - bgc[k]));
   const isBg = new Uint8Array(N * N);
   const stack = [];
@@ -206,10 +209,20 @@ async function avatarLevels() {
     if (y > 0) stack.push(i - N);
     if (y < N - 1) stack.push(i + N);
   }
+  // drop stray specks: keep only the largest connected subject
+  const comp = new Int32Array(N * N).fill(-1); let best = -1, bestSize = 0, cid = 0;
+  for (let i0 = 0; i0 < N * N; i0++) {
+    if (isBg[i0] || comp[i0] >= 0) continue;
+    const st = [i0]; comp[i0] = cid; let size = 0;
+    while (st.length) { const i = st.pop(); size++; const x = i % N, y = (i / N) | 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const j = ny * N + nx; if (!isBg[j] && comp[j] < 0) { comp[j] = cid; st.push(j); } } }
+    if (size > bestSize) { bestSize = size; best = cid; } cid++;
+  }
+  for (let i = 0; i < N * N; i++) if (!isBg[i] && comp[i] !== best) isBg[i] = 1;
   const ls = [];
   for (let i = 0; i < N * N; i++) if (!isBg[i]) ls.push(L(i));
   ls.sort((a, b) => a - b);
-  const lo = ls[Math.floor(ls.length * 0.04)] ?? 0, hi = ls[Math.floor(ls.length * 0.96)] ?? 1;
+  const lo = ls[Math.floor(ls.length * 0.02)] ?? 0, hi = ls[Math.floor(ls.length * 0.98)] ?? 1;
   const norm = (i) => Math.min(1, Math.max(0, (L(i) - lo) / Math.max(0.001, hi - lo)));
   const out = { light: [], dark: [] };
   for (let i = 0; i < N * N; i++) {
